@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV STREAMING | A Melhor IPTV Premium do Brasil</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/929/929426.png" type="image/png" />
+  <!-- Fontes do Google adicionadas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* Estilos globais */
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif; /* Fonte atualizada para uma mais moderna */
+      background-image: url('https://telaviva.com.br/wp-content/uploads/2022/05/streaming.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+    }
+    a { text-decoration: none; }
+
+    /* Estilos do cabeçalho - NOVO DESIGN */
+    header {
+      /* Fundo com a nova imagem de alta resolução sem gradiente de cor por cima */
+      background-image: url('https://wallpapers.com/images/high/2560-x-1440-movie-2560-x-1440-2wgmuxpsqyyeu2j2.webp');
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      padding: 40px 20px;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Estilo para a camada de desfoque, que será aplicada na borda do cabeçalho */
+    .header-bg-blur {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+      backdrop-filter: blur(0px); /* Começa sem desfoque */
+      transition: backdrop-filter 0.3s ease;
+    }
+
+    /* Aplica o desfoque à imagem de fundo do cabeçalho quando o mouse passa sobre os botões */
+    .cta-buttons:hover ~ .header-bg-blur {
+        backdrop-filter: blur(8px);
+    }
+    
+    /* Novo estilo para o nome da marca, como solicitado na imagem */
+    .brand-name {
+      display: block;
+      color: #fff;
+      margin-bottom: 5px;
+      line-height: 1;
+    }
+    .brand-name .tv-part {
+      font-family: 'Dancing Script', cursive;
+      font-size: 72px;
+      font-weight: bold;
+    }
+    .brand-name .streaming-part {
+      font-family: 'Inter', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Novo estilo para a chamada de preço */
+    .price-offer {
+        margin-top: 20px;
+        line-height: 1.2;
+    }
+    .price-offer p {
+        font-size: 20px;
+        margin: 0;
+        color: #fff;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+    .price-offer .price-value {
+        font-size: 80px; /* Preço em destaque como na imagem */
+        font-weight: 900;
+        color: #fff;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+        display: block;
+    }
+    /* Estilo para o emoji de fogo */
+    .price-offer .price-value .fire-emoji {
+        font-size: 60px; /* Reduz o tamanho do emoji para 60px */
+        margin-left: 5px;
+    }
+    .price-offer .price-note {
+        font-size: 24px;
+        margin: 0;
+        color: #fff;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* Estilo dos botões do cabeçalho - Padronizados */
+    .cta-buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 16px;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .btn-green {
+      background-color: #28a745;
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    .btn-green:hover {
+      background-color: #218838;
+      transform: scale(1.05);
+      filter: none; /* Remove o desfoque do botão */
+    }
+
+    .btn-pink {
+      background-color: #e91e63;
+    }
+
+    .btn-pink:hover {
+      background-color: #c2185b;
+      transform: scale(1.05);
+      filter: none; /* Remove o desfoque do botão */
+    }
+    
+    /* Animação de flutuação */
+    @keyframes floating {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .header .free-test-info {
+        margin-top: 20px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #E91E63;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* Estilos da seção de benefícios */
+    .benefits {
+      background-color: rgba(0,0,0,0.75);
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .benefits h2 {
+      color: #ffa726;
+      margin-bottom: 20px;
+    }
+    .benefits ul {
+      list-style: none;
+      padding: 0;
+      font-size: 18px;
+    }
+    .benefits ul li {
+      margin: 12px 0;
+    }
+
+    /* Estilos da seção de planos - Aprimorado com carrossel */
+    .plans {
+      background-color: rgba(0,0,0,0.8);
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .plans h2 {
+      color: #ffa726;
+      margin-bottom: 30px;
+    }
+    
+    /* Estilos para o carrossel de planos */
+    .carousel-container {
+        position: relative;
+        overflow: hidden;
+    }
+    .plan-grid {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      transition: transform 0.3s ease-in-out;
+      scroll-snap-type: x mandatory;
+      overflow-x: auto;
+    }
+    .plan {
+      flex: 0 0 auto;
+      width: 250px;
+      background: linear-gradient(145deg, #181818, #282828);
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      scroll-snap-align: center;
+    }
+    .plan:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .plan.recommended {
+      border: 2px solid gold;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+    .plan.recommended::before {
+      content: 'MAIS VENDIDO';
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: gold;
+      color: #000;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-bottom-left-radius: 12px;
+      border-top-right-radius: 12px;
+      font-size: 14px;
+      transform: translateY(-1px) translateX(1px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .plan h3 {
+      text-transform: uppercase;
+      color: #ffb74d;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-size: 32px;
+      color: #4CAF50;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    .plan ul {
+      list-style: none;
+      padding-left: 0;
+      text-align: left;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    .plan ul li::before {
+      content: '✔';
+      margin-right: 12px;
+      color: #66bb6a;
+      font-weight: bold;
+    }
+    .buy-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 30px;
+      background: linear-gradient(45deg, #ff5722, #e64a19);
+      color: #fff;
+      border-radius: 30px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(255, 87, 34, 0.4);
+      transition: all 0.3s ease;
+    }
+    .buy-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(45deg, #e64a19, #ff5722);
+      box-shadow: 0 6px 15px rgba(255, 87, 34, 0.6);
+    }
+
+    /* Estilos das setas de navegação */
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      border: none;
+      color: white;
+      font-size: 24px;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 10;
+      display: none;
+    }
+    .carousel-nav-left { left: 10px; }
+    .carousel-nav-right { right: 10px; }
+    
+    /* Esconde a barra de rolagem horizontal em navegadores baseados em WebKit (Chrome, Safari, etc.) */
+    .plan-grid::-webkit-scrollbar {
+        display: none;
+    }
+    /* Esconde a barra de rolagem horizontal em Firefox */
+    .plan-grid {
+        -ms-overflow-style: none; /* IE e Edge */
+        scrollbar-width: none; /* Firefox */
+    }
+
+    /* Exibe as setas apenas em telas menores */
+    @media (max-width: 768px) {
+        .carousel-nav { display: block; }
+        .plan-grid {
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        .plan {
+            width: 80%;
+        }
+    }
+
+    /* Estilos da nova seção de dispositivos - Padronizada */
+    .devices-section {
+      background-color: rgba(0,0,0,0.9);
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .devices-section h2 {
+      color: #1de9b6;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .devices-section p {
+      color: #ddd;
+      font-size: 18px;
+      margin-bottom: 40px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .devices-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .device-card {
+      background: linear-gradient(145deg, #181818, #282828);
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 30px;
+      width: 250px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+    .device-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .device-card img {
+      width: 100px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+    .device-card h4 {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .device-card .btn-group {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .device-card .download-btn,
+    .device-card .tutorial-btn {
+      display: block;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+    .device-card .download-btn {
+      background-color: #00e676;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 230, 118, 0.4);
+    }
+    .device-card .download-btn:hover {
+      transform: scale(1.05);
+      background-color: #00c853;
+      box-shadow: 0 6-px 15px rgba(0, 230, 118, 0.6);
+    }
+    .device-card .tutorial-btn {
+      background-color: transparent;
+      border: 1px solid #00e676;
+      color: #00e676;
+      box-shadow: 0 4px 10px rgba(0, 230, 118, 0.2);
+    }
+    .device-card .tutorial-btn:hover {
+      transform: scale(1.05);
+      background-color: #00e676;
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(0, 230, 118, 0.4);
+    }
+
+    /* Estilos da seção de selo */
+    .seal, .testimonials {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .seal img {
+      max-width: 200px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .testimonials h2 {
+      color: #ffa726;
+      margin-bottom: 20px;
+    }
+    .testimonials img {
+      width: 280px;
+      margin: 10px;
+      border-radius: 10px;
+      border: 2px solid #ffa726;
+    }
+
+    /* Estilos da seção de redes sociais */
+    .social-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      background: linear-gradient(to bottom, #103328, #000);
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .social-section img.phone {
+      width: 350px;
+      max-width: 100%;
+    }
+    .social-text {
+      color: white;
+      max-width: 500px;
+      text-align: left;
+    }
+    .social-text h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+    .social-text p {
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+    .social-icons a {
+      color: white;
+      font-size: 30px;
+      margin-right: 20px;
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+    .social-icons a:hover {
+      transform: scale(1.1);
+    }
+    .social-icons a span {
+      margin-left: 10px;
+      font-size: 18px;
+    }
+    .social-icons a img {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Estilos do banner flutuante */
+    .floating-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #5e35b1;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 15px 20px;
+      z-index: 9999;
+      text-align: center;
+      gap: 10px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+    }
+    .floating-banner button {
+      background-color: #e91e63;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+    }
+    .floating-banner button:hover {
+      background-color: #d81b60;
+    }
+
+    /* Estilos do rodapé */
+    footer {
+      background-color: #000;
+      color: #777;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+    }
+
+    /* Estilos do Modal Pop-up */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      position: relative;
+      padding: 0;
+      border-radius: 12px;
+      background-color: transparent;
+      text-align: center;
+      width: 80%;
+      max-width: 350px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      animation: fadeIn 0.5s;
+    }
+    .modal-content .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: #fff;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      padding: 0 10px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .modal-content img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        display: block;
+    }
+    .offer-button {
+      background-color: #28a745;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background-color 0.3s ease;
+      display: block;
+      width: 80%;
+      margin: 20px auto;
+    }
+    .offer-button:hover {
+      background-color: #218838;
+      transform: scale(1.05);
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-bg-blur"></div>
+    <div class="header-content">
+      <h1 class="brand-name">
+        <span class="tv-part">TV</span>
+        <span class="streaming-part">STREAMING</span>
+      </h1>
+      <div class="price-offer">
+        <p>Planos a partir de</p>
+        <span class="price-value">R$19,90 <span class="fire-emoji">🔥</span></span>
+        <p class="price-note">POR MÊS</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="https://abrela.me/centralv3" class="btn btn-green">Download Grátis</a>
+        <a href="https://wa.me/5584996483074?text=Olá! Quero o plano mensal da TV Streaming" class="btn btn-pink">Assinar</a>
+      </div>
+      <p class="free-test-info">Assine Agora sem Cartão de Crédito!</p>
+    </div>
+  </header>
+
+  <section class="benefits">
+    <h2>Por que escolher a TV STREAMING?</h2>
+    <ul>
+      <li>✅ + de 300 canais em HD, Full HD e 4K</li>
+      <li>✅ Filmes, séries e lançamentos atualizados</li>
+      <li>✅ Suporte via WhatsApp 24h</li>
+      <li>✅ Compatível com Smart TVs, celulares, TV Box e PCs</li>
+      <li>✅ Entrega rápida: acesso imediato após pagamento</li>
+    </ul>
+  </section>
+
+  <section class="plans">
+    <h2>Planos Disponíveis</h2>
+    <div class="carousel-container">
+        <div class="plan-grid">
+            <div class="plan">
+                <h3>MENSAL - 1 Acesso</h3>
+                <div class="price">R$ 19,90</div>
+                <ul>
+                    <li>1 Conexão Simultânea</li>
+                    <li>Qualidade FHD/HD/SD</li>
+                    <li>Filmes/Séries/Ao Vivo</li>
+                    <li>Canais Adultos</li>
+                </ul>
+                <a href="https://wa.me/5584996483074?text=Olá! Quero o plano mensal da TV Streaming" class="buy-btn" target="_blank">COMPRAR AGORA</a>
+            </div>
+
+            <div class="plan">
+                <h3>SEMESTRAL - 1 Acesso</h3>
+                <div class="price">R$ 100,00</div>
+                <ul>
+                    <li>1 Conexão Simultânea</li>
+                    <li>Qualidade FHD/HD/SD</li>
+                    <li>Filmes/Séries/Ao Vivo</li>
+                    <li>Canais Adultos</li>
+                </ul>
+                <a href="https://wa.me/5584996483074?text=Olá! Quero o plano de 6 meses da TV Streaming" class="buy-btn" target="_blank">COMPRAR AGORA</a>
+            </div>
+
+            <div class="plan recommended">
+                <h3>ANUAL - 2 Acessos</h3>
+                <div class="price">R$ 149,90</div>
+                <ul>
+                    <li>2 Conexões Simultâneas</li>
+                    <li>Qualidade 4K/FHD/HD/SD</li>
+                    <li>Filmes/Séries/Ao Vivo</li>
+                    <li>Canais Adultos</li>
+                </ul>
+                <a href="https://wa.me/558494794101?text=Olá! Quero o plano anual da TV Streaming" class="buy-btn">COMPRAR AGORA</a>
+            </div>
+        </div>
+        <button class="carousel-nav carousel-nav-left" aria-label="Anterior">&lt;</button>
+        <button class="carousel-nav carousel-nav-right" aria-label="Próximo">&gt;</button>
+    </div>
+  </section>
+
+  <!-- Nova seção para dispositivos compatíveis -->
+  <section class="devices-section">
+    <h2>Aproveite em qualquer dispositivo</h2>
+    <p>Baixe nosso aplicativo e assista seus conteúdos favoritos em diversos dispositivos. Simples, rápido e prático.</p>
+    <div class="devices-grid">
+
+      <!-- Card para Celular -->
+      <div class="device-card">
+        <h4 style="color: #fff;">Celular ou Tablet</h4>
+        <img src="https://eppicinema.com/wp-content/uploads/2024/08/devices_mfc_new-16-01.webp" alt="Celular">
+        <div class="btn-group">
+          <a href="https://abrela.me/centralv3" class="download-btn">Download</a>
+          <!-- Link para tutorial no WhatsApp adicionado aqui -->
+          <a href="https://wa.me/5584996483074?text=Quero Tutorial de Acesso Grátis" class="tutorial-btn" target="_blank">Ver Tutorial</a>
+        </div>
+      </div>
+
+      <!-- Card para TV Box -->
+      <div class="device-card">
+        <h4 style="color: #fff;">TV Box</h4>
+        <img src="https://eppicinema.com/wp-content/uploads/2024/07/devices_mfc_new-12.webp" alt="TV Box">
+        <div class="btn-group">
+          <a href="https://abrela.me/centralv3" class="download-btn">Download</a>
+          <!-- Link para tutorial no WhatsApp adicionado aqui -->
+          <a href="https://wa.me/5584996483074?text=Quero Tutorial de Acesso Grátis" class="tutorial-btn" target="_blank">Ver Tutorial</a>
+        </div>
+      </div>
+      
+      <!-- Card para TV Stick -->
+      <div class="device-card">
+        <h4 style="color: #fff;">TV Stick</h4>
+        <img src="https://eppicinema.com/wp-content/uploads/2024/07/devices_mfc_new-14.webp" alt="TV Stick">
+        <div class="btn-group">
+          <a href="https://abrela.me/centralv3" class="download-btn">Download</a>
+          <!-- Link para tutorial no WhatsApp adicionado aqui -->
+          <a href="https://wa.me/5584996483074?text=Quero Tutorial de Acesso Grátis" class="tutorial-btn" target="_blank">Ver Tutorial</a>
+        </div>
+      </div>
+
+      <!-- Card para Smart TV -->
+      <div class="device-card">
+        <h4 style="color: #fff;">Smart TV</h4>
+        <img src="https://eppicinema.com/wp-content/uploads/2024/07/devices-04-1.webp" alt="Smart TV">
+        <div class="btn-group">
+          <a href="https://abrela.me/centralv3" class="download-btn">Download</a>
+          <!-- Link para tutorial no WhatsApp adicionado aqui -->
+          <a href="https://wa.me/5584996483074?text=Quero Tutorial de Acesso Grátis" class="tutorial-btn" target="_blank">Ver Tutorial</a>
+        </div>
+      </div>
+
+      <!-- Card para Computador -->
+      <div class="device-card">
+        <h4 style="color: #fff;">Computador</h4>
+        <img src="https://eppicinema.com/wp-content/uploads/2024/08/emulador-34.png" alt="Computador">
+        <div class="btn-group">
+          <a href="https://www.iptvsmarters.com/download/?download=windows_app" class="download-btn">Download</a>
+          <!-- Link para tutorial no WhatsApp adicionado aqui -->
+          <a href="https://wa.me/5584996483074?text=Quero Tutorial de Acesso Grátis" class="tutorial-btn" target="_blank">Ver Tutorial</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="seal">
+    <img src="https://i.ibb.co/d07jtnGt/selo-garantia.png" alt="Selo de Garantia">
+  </section>
+
+  <section class="testimonials">
+    <h2>Depoimentos Reais</h2>
+    <img src="https://goldcard-tv.shop/wp-content/uploads/2025/07/dp02.jpeg" alt="Depoimento 1">
+    <img src="https://goldcard-tv.shop/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2023-02-14-at-01.45.27-r9kxcrnwgi4w9chvfb7xsn4uh79e1vpirxn5lrukig.jpeg" alt="Depoimento 2">
+    <img src="https://goldcard-tv.shop/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2023-02-14-at-12.32.44-r9kxcqq11tbqsbpshymln6d18bmlgbd95hwc01xpp4.png" alt="Depoimento 3">
+  </section>
+
+  <section class="social-section">
+    <!-- Fundo atualizado com um gradiente verde para preto -->
+    <img class="phone" src="https://i.ibb.co/4nywtGF2/image.png" alt="Celular Instagram com post de filmes">
+    <div class="social-text">
+      <h2>Siga-nos em nossas redes!</h2>
+      <p>Recomendações, sorteios, informações sobre nosso app, memes para sua diversão, curiosidades, descontos e muito mais!</p>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/filmes24horas1/" target="_blank">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+          <span>⬅️ INSTAGRAM</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botão e texto flutuantes no canto inferior -->
+  <div class="floating-banner">
+    <span>Baixe o aplicativo e aproveite nosso teste gratuito de 4 horas. Experimente a TV STREAMING!</span>
+    <button onclick="window.open('https://wa.me/5584996483074', '_blank')">Aceitar Teste Gratuito</button>
+  </div>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a class="whatsapp-float" href="https://wa.me/5584996483074" target="_blank">💬 SOLICITE SEU TESTE</a>
+
+  <footer>
+    © 2025 TV STREAMING. Todos os direitos reservados. <br>
+    Suporte via WhatsApp: (84) 99648-3074
+  </footer>
+
+  <!-- Modal Pop-up -->
+  <div id="offerModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <img src="https://i.ibb.co/PvMgPcX1/photo-2025-05-07-11-36-25-23.jpg" alt="Pop-up de oferta Indique e Ganhe" style="width: 100%; height: auto; border-radius: 12px; display: block;">
+      <a href="https://wa.me/5584996483074?text=Quero indicar!" class="offer-button">QUERO INDICAR!</a>
+    </div>
+  </div>
+
+  <script>
+    // Código para o modal
+    const modal = document.getElementById("offerModal");
+
+    function openModal() {
+        modal.style.display = "flex";
+    }
+
+    function closeModal() {
+        modal.style.display = "none";
+    }
+
+    // Abre o modal após 10 segundos
+    window.onload = function() {
+        setTimeout(openModal, 10000); 
+    };
+
+    // Remove o fechamento ao clicar fora do modal
+    /*
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+    */
+
+    // Lógica para o carrossel de planos
+    const planGrid = document.querySelector('.plan-grid');
+    const scrollAmount = 270; // Largura do card + gap (250px + 20px)
+
+    document.querySelector('.carousel-nav-right').addEventListener('click', () => {
+        planGrid.scrollBy({
+            left: scrollAmount,
+            behavior: 'smooth'
+        });
+    });
+
+    document.querySelector('.carousel-nav-left').addEventListener('click', () => {
+        planGrid.scrollBy({
+            left: -scrollAmount,
+            behavior: 'smooth'
+        });
+    });
+  </script>
+
+</body>
+</html>
